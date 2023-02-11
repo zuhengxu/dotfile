@@ -8,6 +8,9 @@ vim.g.maplocalleader = ' '
 -- jump back to lua 
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
+-- //: clear search
+vim.keymap.set('n', '//', '<esc>:noh<cr>')
+
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
@@ -33,7 +36,10 @@ vim.keymap.set("n", "<leader>svwm", function()
     require("vim-with-me").StopVimWithMe()
 end)
 
--- greatest remap ever
+-- using handy way to get into normal mode in nvim terminal
+vim.keymap.set("t", [[<C-\>]], [[<C-\><C-n>]])
+
+-- greatest remap ever: in visual mode, use <leader>p to copy to sys clipboard
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
 -- next greatest remap ever : yank to system slipboard
@@ -62,4 +68,17 @@ vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
 vim.keymap.set("n", "<leader>vpp", "<cmd>e ~/.dotfiles/nvim/.config/nvim/lua/zuheng/packer.lua<CR>");
 vim.keymap.set("n", "<leader>mr", "<cmd>CellularAutomaton make_it_rain<CR>");
+
+---------
+-- windows and tab commands 
+---------
+-- jump between windows
+vim.keymap.set("n",'<C-right>', '<C-w>l')
+vim.keymap.set("n",'<C-left>', '<C-w>h')
+vim.keymap.set("n",'<C-up>', '<C-w>k')
+vim.keymap.set("n",'<C-down>', '<C-w>j')
+---managing windows
+vim.keymap.set("n",'<leader>wc', '<C-w>c') --close current window
+vim.keymap.set("n",'<leader>wo', '<C-w>o') --make the current window the only one on screen
+
 
