@@ -72,6 +72,9 @@ require('packer').startup(function(use)
   -- vimtex for latex compilation
   use 'lervag/vimtex'
 
+  -- vim julia plugin
+  use 'JuliaEditorSupport/julia-vim'
+
   -- auto-pairs: automatically complete brackets
   use 'jiangmiao/auto-pairs'
 
@@ -220,7 +223,7 @@ local servers = {
   -- rust_analyzer = {},
   -- tsserver = {},
 
-  sumneko_lua = {
+  lua_ls = {
     Lua = {
       workspace = { checkThirdParty = false },
       telemetry = { enable = false },
@@ -303,3 +306,4 @@ cmp.setup {
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
+
