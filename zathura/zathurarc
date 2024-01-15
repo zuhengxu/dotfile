@@ -1,4 +1,0 @@
-set synctex true
-/* set selection-clipboard clipcoard */
-/*set synctex-editor-command "nvr --remote-silent +%{line} %{input}"*/
-set synctex-editor-command "nvr --remote-silent %f -c %l"
