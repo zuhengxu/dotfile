@@ -4,3 +4,6 @@
 [submodule ".julia"]
 	path = .julia
 	url = git@github.com:zuhengxu/.julia.git
+[submodule ".config/alacritty"]
+	path = .config/alacritty
+	url = git@github.com:zuhengxu/.alacritty.git
