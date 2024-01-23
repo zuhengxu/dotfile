@@ -4,23 +4,25 @@ declare -a fonts=(
     # BitstreamVeraSansMono
     # CodeNewRoman
     # DroidSansMono
-    FiraCode
+    # FiraCode
     # FiraMono
     # Go-Mono
-    Hack
+    # Hack
     # Hermit
-    JetBrainsMono
+    # JetBrainsMono
     # Meslo
-    Noto
+    # Noto
     # Overpass
     # ProggyClean
     # RobotoMono
     # SourceCodePro
-    SpaceMono
-    Ubuntu
-    UbuntuMono
-    Inconsolate
-    Monaspice
+    # SpaceMono
+    # Ubuntu
+    # UbuntuMono
+    # Inconsolata
+    InconsolataLGC
+    Monaspace
+    DejaVuSansMono
 )
 
 fonts_dir="${HOME}/.local/share/fonts"
