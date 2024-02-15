@@ -41,7 +41,7 @@ ZSH_THEME="robbyrussell"
 # DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
+# ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -73,8 +73,8 @@ ENABLE_CORRECTION="true"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
 	git 
-	#zsh-autosuggestions
-	#zsh-syntax-highlighting
+	zsh-autosuggestions
+	zsh-syntax-highlighting
 )
 source $ZSH/oh-my-zsh.sh
 
@@ -107,9 +107,10 @@ source $ZSH/oh-my-zsh.sh
 
 
 ############3
-## from bash
+## aliases
 ############
 alias vim='nvim'
+alias python='python3'
 # some more ls aliases
 alias ll='ls -alF'
 alias la='ls -A'
@@ -121,9 +122,6 @@ alias dt="cd ~/Desktop"
 alias dd="cd ~/Documents"
 alias dl="cd ~/Downloads"
 
-# open up mendeley
-alias mend="./Desktop/mendeley-reference-manager-2.81.0-beta.0-x86_64.AppImage --disable-gpu-sandbox"
-
 # git command alias
 alias gst='git status'
 alias gac='git add . && git commit -am'
@@ -133,10 +131,9 @@ alias gl='git pull'
 
 
 ## MAP CapsLock key to Ctrl
-setxkbmap -option ctrl:nocaps
+# use gnome-teaks if on wayland server instead of x11
+# setxkbmap -option ctrl:nocaps
 
-## add julia path
-#export PATH="$PATH:/home/zuheng/julia-1.7.1/bin"
 
 ## disable ctrl S
 stty -ixon
@@ -146,14 +143,45 @@ eval "$(starship init zsh)"
 
 
 
+
+# neovim source
+path=('/home/zuheng/nvim-linux64/bin' $path)
+export PATH
+
+
 # >>> juliaup initialize >>>
 
 # !! Contents within this block are managed by juliaup !!
 
-path=('/home/zuheng/.julia/juliaup/bin' $path)
+path=('/home/zuheng/.juliaup/bin' $path)
 export PATH
 
 # <<< juliaup initialize <<<
+
+# texlive path
+export PATH=$HOME/../../usr/local/texlive/2023/bin/x86_64-linux:$PATH
+
+fpath+=${ZDOTDIR:-~}/.zsh_functions
+
 # Install Ruby Gems to ~/gems
 export GEM_HOME="$HOME/gems"
 export PATH="$HOME/gems/bin:$PATH"
+
+
+# add deno path (for markdown preview: peek.nvim)
+export DENO_INSTALL="/home/zuheng/.deno"
+export PATH="$DENO_INSTALL/bin:$PATH"
+
+
+# setting JAVA_HOME and path environment var
+JAVA_HOME='/opt/jdk-13.0.1'
+PATH="$JAVA_HOME/bin:$PATH"
+export PATH
+
+# setting maven path 
+# first install java, and then install maven (follow: https://www.digitalocean.com/community/tutorials/install-maven-linux-ubuntu)
+M2_HOME='/opt/apache-maven-3.9.6'
+PATH="$M2_HOME/bin:$PATH"
+export PATH
+
+
