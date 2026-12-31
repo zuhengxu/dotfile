@@ -15,6 +15,48 @@ hl.device({
   sensitivity = 0.15,
 })
 
+-- Replace 3-finger down (was: Omarchy menu) to close any active special workspace.
+hl.gesture({ fingers = 3, direction = "down", action = "unset" })
+hl.gesture({
+  fingers = 3,
+  direction = "down",
+  action = function()
+    local ws = hl.get_active_special_workspace()
+    if ws then
+      local name = ws.name:match("^special:(.*)$")
+      if name and name ~= "" then
+        hl.dispatch(hl.dsp.workspace.toggle_special(name))
+      else
+        hl.dispatch(hl.dsp.workspace.toggle_special())
+      end
+    end
+  end,
+})
+
+-- Make 4-finger down only enter fullscreen (was: toggle fullscreen), and
+-- 4-finger up only exit fullscreen.
+hl.gesture({ fingers = 4, direction = "down", action = "unset" })
+hl.gesture({
+  fingers = 4,
+  direction = "down",
+  action = function()
+    local win = hl.get_active_window()
+    if win and (win.fullscreen or 0) < 2 then
+      hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set" }))
+    end
+  end,
+})
+hl.gesture({
+  fingers = 4,
+  direction = "up",
+  action = function()
+    local win = hl.get_active_window()
+    if win and (win.fullscreen or 0) >= 2 then
+      hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "unset" }))
+    end
+  end,
+})
+
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 -- hl.config({

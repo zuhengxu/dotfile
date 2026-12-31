@@ -37,6 +37,10 @@ hl.unbind("SUPER + SHIFT + C")        -- Calendar (HEY)
 hl.unbind("SUPER + SHIFT + E")        -- Email (HEY)
 hl.unbind("SUPER + SHIFT + ALT + E")  -- New email (HEY)
 
+-- Replace SUPER+SHIFT+UP/DOWN (was: Swap window up/down) with enter/exit full screen.
+o.rebind("SUPER + SHIFT + UP", "Enter full screen", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set" }))
+o.rebind("SUPER + SHIFT + DOWN", "Exit full screen", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "unset" }))
+
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
